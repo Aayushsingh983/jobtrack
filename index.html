@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobTrack — Application Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">JT</div>
+        <div>
+          <h1>JobTrack</h1>
+          <p>Track internships & job applications in one place.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="exportBtn" type="button">Export JSON</button>
+        <label class="btn btn-ghost file-btn">
+          Import JSON
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </label>
+        <button class="btn btn-danger" id="clearBtn" type="button">Clear All</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Form -->
+      <section class="card">
+        <div class="card-head">
+          <h2 id="formTitle">Add Application</h2>
+          <span class="pill" id="countPill">0 total</span>
+        </div>
+
+        <form id="jobForm" class="form">
+          <input type="hidden" id="editId" value="" />
+
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" type="text" placeholder="e.g., F1Soft" required maxlength="60" />
+          </div>
+
+          <div class="field">
+            <label for="role">Role</label>
+            <input id="role" type="text" placeholder="e.g., Frontend Intern" required maxlength="60" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="date">Applied Date</label>
+              <input id="date" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Selected">Selected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="note">Notes (optional)</label>
+            <textarea id="note" rows="3" placeholder="Link, HR name, interview time, etc."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submitBtn">Add</button>
+            <button class="btn btn-ghost" type="button" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="tips">
+          <p><strong>Tip:</strong> Add the company + role + date, then filter/search anytime.</p>
+        </div>
+      </section>
+
+      <!-- List -->
+      <section class="card">
+        <div class="card-head list-head">
+          <h2>Applications</h2>
+
+          <div class="controls">
+            <div class="control">
+              <label class="sr-only" for="search">Search</label>
+              <input id="search" type="search" placeholder="Search company / role..." />
+            </div>
+
+            <div class="control">
+              <label class="sr-only" for="filter">Filter</label>
+              <select id="filter">
+                <option value="All">All status</option>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Selected">Selected</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label class="sr-only" for="sort">Sort</label>
+              <select id="sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="companyAZ">Company A–Z</option>
+                <option value="companyZA">Company Z–A</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty">
+          <h3>No applications yet</h3>
+          <p>Add your first application from the form.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Applications table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built with <strong>HTML</strong>, <strong>CSS</strong> & <strong>JavaScript</strong>
+       
+      </p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
