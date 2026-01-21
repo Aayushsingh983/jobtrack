@@ -5,7 +5,7 @@ All data is stored in **localStorage**, so your applications stay saved even aft
 
 ## 🔗 Live Demo
 Add your GitHub Pages link here:
-- Live Demo: https://YOUR_USERNAME.github.io/jobtrack/
+- Live Demo: [https://YOUR_USERNAME.github.io/jobtrack/](https://aayushsingh983.github.io/jobtrack/)
 
 ## ✨ Features
 - Add internship/job applications (Company, Role, Date, Status, Notes)
